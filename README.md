@@ -35,6 +35,23 @@ Requires Windows 10 or 11.
 3. Extract the zip and double-click **Install Voucher Entry.cmd**.
 4. Open **Voucher Entry** from the desktop or the Start menu.
 
+No administrator rights are needed. The app is installed for the current Windows user only.
+
+**If Windows blocks the installer or the app:**
+
+- Make sure you did step 2 *before* extracting. If you didn't, delete the extracted folder, unblock the zip and extract it again.
+- On a "Windows protected your PC" message, click **More info → Run anyway**.
+
+**Reinstall or repair:** run **Install Voucher Entry.cmd** again with the app closed. Your vouchers are kept.
+
+**Uninstall:**
+
+1. Close the app.
+2. Delete the folder `%LOCALAPPDATA%\Programs\Voucher Entry`.
+3. Delete the **Voucher Entry** shortcuts on the desktop and in the Start menu.
+
+Your vouchers stay in `%APPDATA%\Voucher Entry` until you delete that folder too.
+
 ## Getting started
 
 1. Add your companies with **Companies**, and the people who can hold vouchers with **Holders**.
@@ -70,6 +87,10 @@ Requires Windows 10 or 11.
 
 The app checks for new versions at start-up and every few hours. You can also use **Help → Check for updates**.
 
+When a bar says **Version x.y.z is available**, click **Update now**. The app downloads the update (about 100 KB) and restarts on the new version. Save or finish the voucher you are typing first. The app reminds you if you haven't.
+
+Updates need an internet connection. Everything else works offline.
+
 Updates are digitally signed. The app installs only genuine updates. If a new version fails to start, the app goes back to the previous version automatically.
 
 ## Built with
@@ -79,3 +100,7 @@ Updates are digitally signed. The app installs only genuine updates. If a new ve
 - Plain HTML, CSS and JavaScript
 
 To build, install from source or publish releases, see [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## Version history
+
+- **1.1.0:** first release: voucher entry, companies, holders, dashboard and in-app updates.

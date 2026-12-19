@@ -1,6 +1,18 @@
 # CLAUDE.md
 
-Voucher Entry: an Electron desktop app for JV/CV payment vouchers. It runs on **one Windows PC with one user** and is offline-only. See DEVELOPMENT.md for features, the file map and release steps. README.md is the general page shown on GitHub; keep it free of PC-specific and signing-key details.
+Voucher Entry: an Electron desktop app for JV/CV payment vouchers. Each install is **one Windows PC with one user** and works offline; the only network use is the update check against GitHub Releases.
+
+## Docs and repository
+
+- **README.md** is the public page on GitHub, for people who install and use the app. Keep it general: no PC-specific notes, no npm commands, no signing-key details.
+- **DEVELOPMENT.md** is for the maintainer: install from source, Smart App Control, signing key, releasing, commands, file map.
+- **CLAUDE.md** (this file) holds the rules for changing the code.
+- When a feature changes, update README.md (if users see it) and DEVELOPMENT.md (if the file map or steps change).
+- Source: https://github.com/AlmarezRobin/Voucher-Entry (public, branch `main`). The same repo hosts the releases the app updates from.
+- The folder is a Git repository. Commits use the GitHub noreply address set in the local git config. Never commit the user's real email.
+- **Never commit** `node_modules/`, `release/`, `dist/`, or anything from `%USERPROFILE%\.voucher-entry\` (the private signing key). `.gitignore` covers the first three.
+- Git and the GitHub CLI are installed at `C:\Program Files\Git\cmd\git.exe` and `C:\Program Files\GitHub CLI\gh.exe`. Terminals opened before they were installed don't have them on PATH: prepend both folders to `$env:Path`, or restart VS Code. `gh` is signed in as AlmarezRobin.
+- Publishing a release or pushing is outward-facing: confirm with the user first.
 
 ## Architecture
 
@@ -91,9 +103,11 @@ Charts are plain SVG in dashboard.js. Follow the dataviz rules already applied:
   - Losing or replacing it strands installed copies; `keygen` refuses to overwrite it without `--force`.
   - `release.js` refuses to sign if the shipped public key doesn't match.
 - **Releasing:**
-  - `npm run release` builds `release\v<version>\` and uses `gh` if it is installed.
+  - Order: raise `version` in package.json, test, commit and push, then `npm run release -- --notes "..."`.
+  - `npm run release` builds `release\v<version>\` and publishes with `gh` if it is on PATH. Otherwise it prints the manual steps.
   - `--installer` also builds `Voucher-Entry-<v>-setup.zip`: the unchanged Electron files plus `scripts/setup.ps1` and `Install Voucher Entry.cmd`.
-  - The version must be raised in package.json for each release.
+  - The zip is about 150 MB and takes about 25 minutes to upload on the user's connection. Only build it when Electron changes or when a first-time install link needs refreshing. Normal updates are about 100 KB.
+  - **Published:** v1.1.0 (bundle, signature and setup zip). The latest release's zip is what README.md's install link points to.
 - **Only the installed app can install updates** (`canInstall`). `npm start` only reports them.
 - **Environment overrides, for tests only:**
   - `VOUCHER_UPDATE_API` replaces api.github.com.
