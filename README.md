@@ -77,3 +77,5 @@ Updates are digitally signed. The app installs only genuine updates. If a new ve
 - Electron
 - SQLite
 - Plain HTML, CSS and JavaScript
+
+To build, install from source or publish releases, see [DEVELOPMENT.md](DEVELOPMENT.md).

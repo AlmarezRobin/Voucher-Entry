@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+<title>Voucher Entry</title>
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400;font-display:swap;src:url(fonts/schibsted-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:600;font-display:swap;src:url(fonts/schibsted-grotesk-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:800;font-display:swap;src:url(fonts/schibsted-grotesk-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--em:#00a86b;--emd:light-dark(#00a86b,#0b6b47);--pk:light-dark(#ffd6e0,#3a1f27);--line:light-dark(#d9d9d9,#1f3a2e);--mut:light-dark(#555,#a9c2b6);--field:light-dark(#fff,#0a2219);--err:light-dark(#c0123c,#ff7a98)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:14px}
+button{min-height:34px;border-radius:7px;padding:0 14px;cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--em);outline-offset:1px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header{background:var(--emd);color:#fff;padding:8px 16px;display:flex;flex-wrap:nowrap;gap:8px 16px;align-items:center;white-space:nowrap}
+header h1{font-size:20px}
+.tabs{display:flex;background:#0003;border-radius:8px;padding:3px;gap:2px}
+.tabs button{min-height:28px;border:0;background:transparent;color:#fff;border-radius:6px;padding:0 12px}
+.tabs button[aria-pressed=true]{background:#fff;color:#0b0b0b}
+.hgap{flex:1}
+.upd{display:flex;align-items:center;gap:8px;background:#fff;color:#0b0b0b;border-radius:8px;padding:3px 4px 3px 12px;font-size:13px;font-weight:600;min-width:0}
+.upd span{overflow:hidden;text-overflow:ellipsis}
+.upd.err{background:light-dark(#ffe3ea,#3a1f27);color:var(--err)}
+.updb{min-height:28px;background:var(--em);color:#fff;border:0;flex:none}
+.updb:disabled{opacity:.6;cursor:default}
+.updx{min-height:28px;width:28px;padding:0;background:transparent;border:0;color:inherit;font-size:18px;flex:none}
+.next{flex:0 1 auto;min-width:0;flex-wrap:nowrap;overflow:hidden}
+#nCo{overflow:hidden;text-overflow:ellipsis;min-width:0}
+header h1,.tabs,.hbtn{flex:none}
+.next{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1}
+.next span{background:#fff;color:#0b0b0b;border-radius:6px;padding:2px 10px;font-weight:600;font-size:13px}
+.next b{font-size:15px;margin-left:4px}
+#nCo{opacity:.92;font-size:13px}
+.hbtn{background:#fff;color:#0b0b0b;border:0}
+
+main{display:grid;gap:14px;padding:10px 16px 10px;grid-template-columns:minmax(0,1fr)}
+
+#f{background:var(--pk);border-radius:12px;padding:10px 14px;display:grid;gap:5px;align-content:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}
+#f>.full{grid-column:1/-1}
+.fh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#f h2{font-size:18px}
+label{display:grid;gap:2px;font-weight:600;font-size:12.5px}
+input,select,textarea{min-height:32px;padding:4px 9px;line-height:1.2;border:1.5px solid var(--line);border-radius:7px;background:var(--field);color:var(--ink);width:100%}
+textarea{min-height:44px;height:44px;resize:vertical}
+input,select{height:32px}
+input:disabled{opacity:.45}
+.opt{font-weight:400;color:var(--mut)}
+.hint{font-size:12px;color:var(--mut);font-weight:400;margin:0}
+.fld{display:grid;gap:2px;align-content:start}
+.sug{display:flex;gap:4px;align-items:center;min-height:0}
+.sug>span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug:has(>span:empty):has(>button[hidden]){display:none}
+p.hint:empty{display:none}
+.lnk{min-height:0;padding:0 2px;border:0;background:none;color:var(--ink);text-decoration:underline;font-size:12px;font-weight:600;flex:none}
+#jv,#cv{font-weight:800;font-size:15px}
+.brk{display:flex;gap:8px;align-items:flex-start;font-weight:600;font-size:12px;line-height:1.3;background:var(--field);border:1.5px solid var(--err);border-radius:7px;padding:4px 8px}
+.brk input{width:18px;min-height:18px;height:18px;flex:none;margin:0;accent-color:var(--err)}
+.err{color:var(--err);font-size:13px;font-weight:600;margin:0}
+.err:empty{display:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.pri{background:var(--em);color:#fff;border:0;flex:1}
+.sec{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+.reg{display:flex;flex-direction:column;gap:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar h2{font-size:18px;margin-right:auto}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools select,.tools input{width:auto}
+.tools input{width:200px}
+.stats{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:baseline;border-top:3px solid var(--em);padding-top:5px}
+.stats b{font-size:17px}
+.stats small{color:var(--mut)}
+#tbl{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;z-index:1;background:var(--bg);text-align:start;font-size:12px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:6px 6px}
+td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top}
+td.d{white-space:nowrap}
+td.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-weight:800;padding:0 7px;border-radius:5px;white-space:nowrap}
+.tag.JV{background:var(--pk)}.tag.CV{background:var(--em);color:#fff}
+.st{display:inline-block;font-weight:600;font-size:12px;padding:0 7px;border-radius:5px;border:1.5px solid var(--line);white-space:nowrap}
+.st.Hold{border-color:#c98a00;color:light-dark(#8a5d00,#ffc94d)}
+.st.Cancelled{border-color:var(--err);color:var(--err)}
+tr.cx td.n{text-decoration:line-through;color:var(--mut)}
+.rowb{display:flex;gap:4px}
+.rowb button{min-height:26px;padding:0 8px;font-size:12px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.empty{padding:24px;text-align:center;color:var(--mut)}
+.foot{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mut)}
+.foot p{margin:0}
+#dbp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60ch}
+
+dialog{border:0;border-radius:12px;padding:16px;max-width:420px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog h2{font-size:20px}
+#coDlg,#hoDlg{max-width:520px}
+#coDlg>div,#hoDlg>div{display:grid;gap:10px}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.coadd{display:flex;gap:8px;align-items:end}
+.coadd label{flex:1}
+.coadd .pri{flex:none}
+.mlist{list-style:none;margin:0;padding:0;max-height:50vh;overflow:auto}
+.mlist li{display:flex;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.mlist .nm{flex:1;font-weight:600;overflow-wrap:anywhere}
+.mlist small{color:var(--mut)}
+.mlist input{flex:1;width:auto}
+.mlist button{min-height:28px;padding:0 9px;font-size:12px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+
+/* ---------- dashboard ---------- */
+#dash{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--grid:light-dark(#e7e7e7,#1f3a2e);--axis:light-dark(#c2c2c2,#3b5a4c);
+  position:relative;display:flex;flex-direction:column;gap:10px;padding:10px 16px}
+.dfil{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dfil h2{font-size:18px;margin-right:8px}
+.dfil select{width:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:grid;gap:1px}
+.tile .l{font-size:12px;color:var(--mut)}
+.tile .v{font-size:20px;font-weight:600;line-height:1.2}
+.tile .s{font-size:12px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-auto-rows:minmax(260px,1fr);gap:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-height:0}
+.ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ch h3{font-size:14px;margin:0;margin-right:auto}
+.tt{min-height:24px;padding:0 9px;font-size:12px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.tt[aria-pressed=true]{border-color:var(--ink)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--ink)}
+.legend span{display:flex;align-items:center;gap:5px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.sw.s1{background:var(--s1)}.sw.s2{background:var(--s2)}
+.cb{flex:1;min-height:0;overflow:auto;position:relative}
+.cb svg{display:block}
+.cb .ax{fill:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+.cb .lb{fill:var(--ink);font-size:12px}
+.cb .vl{fill:var(--ink);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.cb .hit{fill:transparent;outline:none}
+.cb .hit:hover,.cb .hit:focus-visible{fill:light-dark(#0000000a,#ffffff10)}
+.cb .hit:focus-visible{stroke:var(--em);stroke-width:2}
+.cb .nodata{color:var(--mut);padding:24px;text-align:center}
+.cb table td,.cb table th{position:static}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px;box-shadow:0 4px 14px #0002;min-width:150px}
+.tip b{display:block;margin-bottom:3px}
+.tip div{display:flex;justify-content:space-between;gap:14px}
+.tip div span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.tip i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:5px}
+@media (min-width:1000px) and (min-height:560px){
+  #dash{flex:1;min-height:0;overflow:auto}
+  .cards{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+}
+/* Wide windows: everything fits on one screen; only the register table scrolls inside its box.
+   Kept last so it overrides the general rules above. */
+@media (min-width:1000px) and (min-height:560px){
+  body{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  main{flex:1;min-height:0;grid-template-columns:400px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  #f{max-height:100%;overflow:auto}
+  .reg{min-height:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Voucher entry</h1>
+  <div class="tabs" role="group" aria-label="View">
+    <button type="button" id="tabEntry" aria-pressed="true">Entry</button>
+    <button type="button" id="tabDash" aria-pressed="false">Dashboard</button>
+  </div>
+  <div class="next" id="nextBox" aria-live="polite">
+    <span>Next JV<b id="nJV">—</b></span>
+    <span>Next CV<b id="nCV">—</b></span>
+    <span id="nCo" style="background:none;color:inherit;padding:0;font-weight:400"></span>
+  </div>
+  <div class="hgap"></div>
+  <div class="upd" id="upd" role="status" hidden><span id="updT"></span><button type="button" class="updb" id="updBtn" hidden>Update now</button><button type="button" class="updx" id="updX" aria-label="Hide this message" hidden>×</button></div>
+  <button type="button" class="hbtn" id="coBtn">Companies</button>
+  <button type="button" class="hbtn" id="hoBtn">Holders</button>
+</header>
+
+<main id="entryView">
+<form id="f" novalidate>
+  <div class="fh full"><h2 id="ftitle">New entry</h2><p class="hint" id="addedH">Date added is set when you save.</p></div>
+
+  <label>Company<select id="co" required></select></label>
+  <label>Voucher type
+    <select id="vt">
+      <option value="JV" selected>Journal voucher (JV)</option>
+      <option value="CV">Check voucher (CV)</option>
+    </select>
+  </label>
+  <p class="hint full" id="coH"></p>
+
+  <label>Journal voucher<input id="jv" autocomplete="off" aria-describedby="vhint"></label>
+  <label>Check voucher<input id="cv" inputmode="numeric" autocomplete="off" aria-describedby="vhint"></label>
+  <p class="hint sug full" id="vhint"><span id="vH"></span><button type="button" class="lnk" id="vR" hidden>Use next</button></p>
+  <label class="brk full" id="brkRow" hidden><input type="checkbox" id="brk"> <span id="brkT"></span></label>
+
+  <label class="full">Payee<input id="payee" autocomplete="off" required></label>
+  <label class="full">Particular / purpose<textarea id="purpose" rows="2" required></textarea></label>
+
+  <div class="fld">
+    <label>Request for payment no.<input id="rfp" autocomplete="off"></label>
+    <p class="hint sug"><span id="rfpH"></span><button type="button" class="lnk" id="rfpR" hidden>Use next</button></p>
+  </div>
+  <label>Voucher date<input id="vdate" type="date" required></label>
+
+  <div class="fld">
+    <label>Check number<input id="chk" autocomplete="off"></label>
+    <p class="hint sug"><span id="chkH"></span><button type="button" class="lnk" id="chkR" hidden>Use next</button></p>
+  </div>
+  <label>Amount (₱)<input id="amt" type="number" min="0.01" step="0.01" inputmode="decimal" required></label>
+
+  <label><span>Pickup / deposit <span class="opt">(optional)</span></span><input id="pickup" type="date" aria-label="Pickup / deposit date (optional)"></label>
+  <label><span>Status <span class="opt">(optional)</span></span>
+    <select id="vst">
+      <option value="" selected>— None —</option>
+      <option value="Filed">Filed</option>
+      <option value="Hold">Hold</option>
+      <option value="Cancelled">Cancelled</option>
+    </select>
+  </label>
+
+  <label class="full"><span>Hold by <span class="opt">(optional)</span></span><select id="holdBy"><option value="">— None —</option></select></label>
+
+  <p class="err full" id="err" role="alert"></p>
+  <div class="actions full">
+    <button class="pri" id="save" type="submit">Save entry</button>
+    <button class="sec" id="cancel" type="button" hidden>Cancel edit</button>
+  </div>
+</form>
+
+<section class="reg">
+  <div class="bar">
+    <h2>Register</h2>
+    <div class="tools">
+      <select id="fco" aria-label="Filter by company"><option value="">All companies</option></select>
+      <select id="flt" aria-label="Filter by type"><option value="">All types</option><option value="JV">Journal vouchers</option><option value="CV">Check vouchers</option></select>
+      <select id="fst" aria-label="Filter by status"><option value="">All statuses</option><option value="none">No status</option><option>Filed</option><option>Hold</option><option>Cancelled</option></select>
+      <input id="q" type="search" placeholder="Search payee, purpose, hold by" aria-label="Search">
+      <button class="sec" id="csv" type="button">Export CSV</button>
+      <button class="sec" id="bak" type="button">Back up</button>
+    </div>
+  </div>
+  <div class="stats">
+    <span><b id="sJV">0</b> <small>journal vouchers</small></span>
+    <span><b id="sCV">0</b> <small>check vouchers</small></span>
+    <span><b id="sAmt">₱0.00</b> <small>total shown (cancelled not counted)</small></span>
+  </div>
+  <p class="err" id="gaps"></p>
+  <div id="tbl"></div>
+  <div class="foot">
+    <p id="status">Loading…</p>
+    <p id="dbp"></p>
+    <button type="button" class="lnk" id="showData">Open data folder</button>
+    <p id="ver"></p>
+    <button type="button" class="lnk" id="chkUpd">Check for updates</button>
+  </div>
+</section>
+</main>
+
+<section id="dash" hidden aria-labelledby="dashT">
+  <div class="dfil">
+    <h2 id="dashT">Dashboard</h2>
+    <select id="dCo" aria-label="Company"><option value="">All companies</option></select>
+    <select id="dPer" aria-label="Period">
+      <option value="12m" selected>Last 12 months</option>
+      <option value="ytd">This year</option>
+      <option value="last">Last year</option>
+      <option value="all">All time</option>
+    </select>
+    <span class="hint" id="dNote"></span>
+  </div>
+  <div class="tiles" id="dTiles"></div>
+  <div class="cards">
+    <article class="card c-month" data-chart="month">
+      <div class="ch"><h3>Amount by month</h3><div class="legend"><span><i class="sw s1"></i>Journal vouchers</span><span><i class="sw s2"></i>Check vouchers</span></div><button type="button" class="tt" aria-pressed="false">Table</button></div>
+      <p class="hint">By voucher date · cancelled not counted</p>
+      <div class="cb"></div>
+    </article>
+    <article class="card" data-chart="who">
+      <div class="ch"><h3 id="whoT">Amount by company</h3><button type="button" class="tt" aria-pressed="false">Table</button></div>
+      <p class="hint" id="whoH">Cancelled not counted</p>
+      <div class="cb"></div>
+    </article>
+    <article class="card" data-chart="status">
+      <div class="ch"><h3>Vouchers by status</h3><button type="button" class="tt" aria-pressed="false">Table</button></div>
+      <p class="hint">Number of vouchers</p>
+      <div class="cb"></div>
+    </article>
+    <article class="card" data-chart="holders">
+      <div class="ch"><h3>On hold, by person</h3><button type="button" class="tt" aria-pressed="false">Table</button></div>
+      <p class="hint">Vouchers with status Hold, by who holds them</p>
+      <div class="cb"></div>
+    </article>
+  </div>
+  <div class="tip" id="dTip" role="tooltip" hidden></div>
+</section>
+
+<dialog id="hoDlg" aria-labelledby="hoT">
+  <div>
+    <div class="dh"><h2 id="hoT">Holders</h2><button type="button" class="sec" id="hoClose">Close</button></div>
+    <p class="hint">People who can hold a voucher. They appear in the Hold by dropdown on the form.</p>
+    <form id="hoF" class="coadd" novalidate>
+      <label>Name<input id="hoName" autocomplete="off" maxlength="200"></label>
+      <button class="pri" type="submit">Add person</button>
+    </form>
+    <p class="err" id="hoErr" role="alert"></p>
+    <ul id="hoList" class="mlist"></ul>
+  </div>
+</dialog>
+
+<dialog id="coDlg" aria-labelledby="coT">
+  <div>
+    <div class="dh"><h2 id="coT">Companies</h2><button type="button" class="sec" id="coClose">Close</button></div>
+    <form id="coF" class="coadd" novalidate>
+      <label>New company name<input id="coName" autocomplete="off" maxlength="200"></label>
+      <button class="pri" type="submit" id="coAdd">Add company</button>
+    </form>
+    <p class="err" id="coErr" role="alert"></p>
+    <ul id="coList" class="mlist"></ul>
+  </div>
+</dialog>
+
+<dialog id="dlg">
+  <form method="dialog" id="startF">
+    <h2>Starting numbers</h2>
+    <p class="hint">Set where the check voucher series begins. Journal vouchers restart at 001 each month. You can change this only while there are no check vouchers, so numbering stays unbroken.</p>
+    <label>First check voucher no.<input id="stCV" type="number" min="1" step="1"></label>
+    <p class="err" id="stErr"></p>
+    <div class="actions"><button class="pri" id="stSave" value="save">Save</button><button class="sec" value="cancel" formnovalidate>Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="cdlg">
+  <h2 id="cMsg"></h2>
+  <p class="hint" id="cHint" style="margin:8px 0 12px">Only the latest voucher in a series can be deleted, so the series stays continuous.</p>
+  <div class="actions"><button class="pri" id="cYes" style="background:var(--err)">Delete</button><button class="sec" id="cNo">Keep it</button></div>
+</dialog>
+
+<script src="app.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

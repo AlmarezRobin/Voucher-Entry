@@ -1,0 +1,49 @@
+{
+    "name":  "voucher-entry",
+    "productName":  "Voucher Entry",
+    "version":  "1.1.0",
+    "description":  "Journal and check voucher entry form and register",
+    "main":  "main.js",
+    "private":  true,
+    "scripts":  {
+                    "start":  "electron .",
+                    "install-app":  "powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1",
+                    "dist":  "electron-builder --win nsis",
+                    "keygen":  "node scripts/keygen.js",
+                    "release":  "node scripts/release.js",
+                    "test:update":  "node scripts/test-update.mjs"
+                },
+    "license":  "UNLICENSED",
+    "type":  "commonjs",
+    "devDependencies":  {
+                            "@fontsource/schibsted-grotesk":  "^5.3.1",
+                            "electron":  "^45.8.2",
+                            "electron-builder":  "^26.18.0"
+                        },
+    "build":  {
+                  "appId":  "local.voucherentry.app",
+                  "productName":  "Voucher Entry",
+                  "files":  [
+                                "main.js",
+                                "preload.js",
+                                "updater.js",
+                                "update-public-key.pem",
+                                "renderer/**/*"
+                            ],
+                  "directories":  {
+                                      "output":  "dist"
+                                  },
+                  "win":  {
+                              "target":  "nsis"
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "shortcutName":  "Voucher Entry"
+                           }
+              },
+    "updates":  {
+                    "repo":  "AlmarezRobin/Voucher-Entry"
+                }
+}

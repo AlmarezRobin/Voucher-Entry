@@ -1,0 +1,6 @@
+node_modules/
+dist/
+release/
+*.pem.bak
+# The private signing key lives outside this folder (%USERPROFILE%\.voucher-entry). Never copy it here.
+

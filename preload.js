@@ -1,0 +1,26 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('vouchers', {
+  companies: () => ipcRenderer.invoke('companies:list'),
+  addCompany: name => ipcRenderer.invoke('companies:add', name),
+  renameCompany: (id, name) => ipcRenderer.invoke('companies:rename', id, name),
+  removeCompany: id => ipcRenderer.invoke('companies:remove', id),
+  holders: () => ipcRenderer.invoke('holders:list'),
+  addHolder: name => ipcRenderer.invoke('holders:add', name),
+  renameHolder: (id, name) => ipcRenderer.invoke('holders:rename', id, name),
+  removeHolder: id => ipcRenderer.invoke('holders:remove', id),
+  updateState: () => ipcRenderer.invoke('update:state'),
+  checkUpdate: () => ipcRenderer.invoke('update:check'),
+  installUpdate: () => ipcRenderer.invoke('update:install'),
+  onUpdate: cb => ipcRenderer.on('update:status', (_e, s) => cb(s)),
+  list: () => ipcRenderer.invoke('entries:list'),
+  add: doc => ipcRenderer.invoke('entries:add', doc),
+  update: (oldId, doc) => ipcRenderer.invoke('entries:update', oldId, doc),
+  remove: id => ipcRenderer.invoke('entries:remove', id),
+  getStart: () => ipcRenderer.invoke('settings:getStart'),
+  setStart: n => ipcRenderer.invoke('settings:setStart', n),
+  exportCsv: text => ipcRenderer.invoke('file:exportCsv', text),
+  backup: () => ipcRenderer.invoke('file:backup'),
+  info: () => ipcRenderer.invoke('file:info'),
+  showData: () => ipcRenderer.invoke('file:showData'),
+});
